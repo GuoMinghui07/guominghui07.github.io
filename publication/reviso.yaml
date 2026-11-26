@@ -1,0 +1,22 @@
+title: "Reviso: Not All Visual Evidence Deserves Equal Attention in Video Captioning"
+venue: arXiv preprint
+year: 2026
+cover: assets/reviso-overview.png
+authors:
+  - Tengfei Liu
+  - Yang Shi
+  - Yuran Wang
+  - Yuqi Tang
+  - Yizhuo Jia
+  - Zhuoran Zhang
+  - Qixun Wang
+  - Shujie Li
+  - Xuanyu Zhu
+  - Xinyu Liu
+  - Minghui Guo
+  - Shixuan Liu
+  - Haotian Wang
+  - Yuanxing Zhang
+  - Pengfei Wan
+paper: https://arxiv.org/html/2611.03602v1
+code: https://github.com/pkucs-Ltf/Reviso
