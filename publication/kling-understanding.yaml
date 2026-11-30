@@ -1,7 +1,8 @@
 title: "Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling"
 venue: Tech Report
 year: 2026
-cover: assets/kling-understanding-overview.png
+cover: assets/kling-4-cover.webp
+cover_background: dark
 authors:
   - "Kling Team · Contributor: Minghui Guo"
 paper: https://arxiv.org/html/2611.04916v1

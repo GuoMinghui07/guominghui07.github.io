@@ -132,13 +132,16 @@
     const repo = githubRepository(url);
     if (!repo) return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer">Code</a>';
 
-    return '<a class="github-code' + (showStars ? ' github-stars' : '') + '" href="' + escapeHtml(url) + '"' +
+    const starNote = showStars
+      ? '<span class="github-star-note" aria-hidden="true">' +
+        '<svg class="github-star-icon" width="12" height="12" viewBox="0 0 16 16"><path d="m8 1.4 2.04 4.13 4.56.66-3.3 3.22.78 4.55L8 11.81l-4.08 2.15.78-4.55L1.4 6.19l4.56-.66L8 1.4Z"/></svg>' +
+        '<span class="github-star-count">…</span></span>'
+      : "";
+    return '<a class="github-code" href="' + escapeHtml(url) + '"' +
       (showStars ? ' data-github-repo="' + escapeHtml(repo) + '" data-stars-state="loading"' : '') +
       ' target="_blank" rel="noreferrer" aria-label="View ' + escapeHtml(repo) + ' on GitHub" title="' + (showStars ? 'Loading GitHub stars…' : 'View ' + escapeHtml(repo) + ' on GitHub') + '">' +
-      '<svg class="github-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.386-1.333-1.756-1.333-1.756-1.09-.744.083-.729.083-.729 1.205.084 1.838 1.238 1.838 1.238 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.334-5.466-5.93 0-1.31.465-2.38 1.236-3.22-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.51 11.51 0 0 1 12 6.844c1.02.005 2.045.137 3.003.402 2.29-1.553 3.296-1.23 3.296-1.23.655 1.653.243 2.874.12 3.176.77.84 1.234 1.91 1.234 3.22 0 4.608-2.804 5.624-5.475 5.922.43.372.814 1.102.814 2.222 0 1.606-.014 2.9-.014 3.293 0 .321.216.694.825.576C20.565 21.797 24 17.298 24 12c0-6.63-5.373-12-12-12z"/></svg>' +
-      '<span>GitHub</span>' + (showStars ? '<span class="github-stars-divider" aria-hidden="true"></span>' +
-      '<svg class="github-star-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.4 2.04 4.13 4.56.66-3.3 3.22.78 4.55L8 11.81l-4.08 2.15.78-4.55L1.4 6.19l4.56-.66L8 1.4Z"/></svg>' +
-      '<span class="github-star-count">…</span>' : '') + '</a>';
+      '<svg class="link-icon" width="13" height="13" aria-hidden="true"><use href="assets/link-icons.svg#github"/></svg>' +
+      '<span>GitHub</span>' + starNote + '</a>';
   }
 
   function validStarCount(value) {
@@ -242,7 +245,7 @@
     ].filter(([url]) => url).map(([url, label]) => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer">' + label + "</a>");
     if (item.code) links.push(renderCodeLink(item.code, item.show_stars !== "false"));
     if (!links.length) return "";
-    return '<p class="pub-links">' + links.join("") + "</p>";
+    return '<ul class="pub-links text-links" aria-label="Publication resources"><li>' + links.join("</li><li>") + "</li></ul>";
   }
 
   function renderPublications(items) {
@@ -255,8 +258,16 @@
 
     root.innerHTML = items
       .map((item) => {
-        const venue = item.venue ? "<b>" + escapeHtml(item.venue) + "</b>" : "";
-        const year = item.year ? " (" + escapeHtml(item.year) + ")" : "";
+        const venueText = String(item.venue || "").trim();
+        const isTechReport = /^tech(?:nical)?\s+report$/i.test(venueText);
+        const typeBadge = isTechReport
+          ? '<span class="pub-type-badge" aria-hidden="true">Tech Report</span>'
+          : "";
+        const year = escapeHtml(item.year);
+        const venueLabel = venueText
+          ? escapeHtml(venueText) + (year ? " (" + year + ")" : "")
+          : year;
+        const venue = venueLabel ? '<p class="pub-venue">' + venueLabel + "</p>" : "";
         const authors = Array.isArray(item.authors) ? item.authors.map(formatAuthor).join(", ") : "";
         const coverImage = item.cover
           ? '<img src="' + escapeHtml(item.cover) + '" alt="' + escapeHtml(item.title || "Publication cover") + '" loading="lazy" />'
@@ -265,19 +276,18 @@
           ? '<a href="' + escapeHtml(item.paper) + '" target="_blank" rel="noreferrer" aria-label="Open paper: ' + escapeHtml(item.title) + '">' + coverImage + "</a>"
           : coverImage;
         const coverClass = item.cover
-          ? "pub-thumb" + (item.paper ? " pub-thumb-interactive" : "")
+          ? "pub-thumb " + (item.cover_background === "dark" ? "pub-thumb-dark" : "pub-thumb-diagram")
           : "pub-thumb pub-thumb-empty";
         const title = item.paper
           ? '<a href="' + escapeHtml(item.paper) + '" target="_blank" rel="noreferrer">' + escapeHtml(item.title) + "</a>"
           : escapeHtml(item.title);
         return (
           '<article class="pub-item">' +
-          '<div class="' + coverClass + '">' + cover + "</div>" +
+          '<div class="' + coverClass + '">' + cover + typeBadge + "</div>" +
           '<div class="pub-content">' +
           "<h3>" + title + "</h3>" +
           (authors ? '<p class="pub-authors">' + authors + "</p>" : "") +
-          '<p class="pub-meta">' + venue + year + "</p>" +
-          renderPublicationLinks(item) +
+          venue + renderPublicationLinks(item) +
           "</div></article>"
         );
       })
@@ -352,7 +362,6 @@
 
   window.addEventListener("DOMContentLoaded", async () => {
     initializeTheme();
-    document.body.classList.add("loaded");
     const y = document.getElementById("year");
     if (y) y.textContent = String(new Date().getFullYear());
     await Promise.all([

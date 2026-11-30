@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261016-publication-hover" />
+  <link rel="stylesheet" href="style.css?v=20261130-rounded-covers" />
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +39,7 @@
   </header>
 
   <main class="wrap" id="home">
-    <div class="top fade">
+    <div class="top">
       <div class="avatar-frame">
         <img id="avatar" class="avatar" src="assets/portrait.jpg" alt="Minghui Guo" width="208" height="252" />
       </div>
@@ -55,44 +55,63 @@
           <a class="mentor-link" href="https://www.comp.nus.edu.sg/~whsu/" target="_blank" rel="noreferrer">Prof. Wynne Hsu</a>.
           I received my B.Eng. in Electronic Engineering from Beijing Jiaotong University in 2025.
         </p>
-        <p class="interests"><strong>Research interests:</strong> Multimodal LLMs, Video Generation, Representation Learning, and World Models.</p>
-
-        <div class="links" aria-label="Links">
-          <a href="mailto:mguo77@u.nus.edu" aria-label="Email">
-            <span>Email</span>
-          </a>
-          <a href="https://github.com/GuoMinghui07" target="_blank" rel="noreferrer" aria-label="GitHub">
-            <span>GitHub</span>
-          </a>
-          <a href="https://scholar.google.com/citations?user=06YH0uIAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/minghui-guo-19a383300/" target="_blank" rel="noreferrer">LinkedIn</a>
-        </div>
+        <p class="interests">My research interests include multimodal LLMs, video generation, representation learning, and world models.</p>
+        <ul class="links text-links" aria-label="Contact and profiles">
+          <li>
+            <a href="mailto:mguo77@u.nus.edu">
+              <svg class="link-icon" width="16" height="16" aria-hidden="true"><use href="assets/link-icons.svg#email"/></svg>
+              <span>Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/GuoMinghui07" target="_blank" rel="noreferrer">
+              <svg class="link-icon" width="16" height="16" aria-hidden="true"><use href="assets/link-icons.svg#github"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=06YH0uIAAAAJ" target="_blank" rel="noreferrer">
+              <svg class="link-icon" width="16" height="16" aria-hidden="true"><use href="assets/link-icons.svg#google-scholar"/></svg>
+              <span>Google Scholar</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/minghui-guo-19a383300/" target="_blank" rel="noreferrer">
+              <svg class="link-icon" width="16" height="16" aria-hidden="true"><use href="assets/link-icons.svg#linkedin"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/MinghuiGuo77" target="_blank" rel="noreferrer" aria-label="@MinghuiGuo77 on X">
+              <svg class="link-icon" width="16" height="16" aria-hidden="true"><use href="assets/link-icons.svg#x"/></svg>
+              <span>@MinghuiGuo77</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <div class="hr fade"></div>
-
-    <section id="publications" class="fade">
+    <section id="publications">
       <h2>Publications</h2>
       <div id="publicationList" class="pub-list"></div>
       <noscript><p class="empty-message">Enable JavaScript to view publications, internship details, and awards.</p></noscript>
     </section>
 
-    <section id="internship" class="fade">
+    <section id="internship">
       <h2>Internship Experience</h2>
       <div id="internshipList" class="internship-list"></div>
     </section>
 
-    <section id="awards" class="fade">
+    <section id="awards">
       <h2>Awards</h2>
       <div id="awardList" class="award-list"></div>
     </section>
 
-    <footer class="fade">
+    <footer>
       <div>&copy; <span id="year"></span> Minghui Guo</div>
     </footer>
   </main>
 
-  <script src="script.js?v=20261016-publication-hover"></script>
+  <script src="script.js?v=20261130-links"></script>
 </body>
 </html>
