@@ -267,7 +267,8 @@
         const venueLabel = venueText
           ? escapeHtml(venueText) + (year ? " (" + year + ")" : "")
           : year;
-        const metadata = [venueLabel, escapeHtml(item.status)].filter(Boolean).join(" · ");
+        const status = escapeHtml(item.status);
+        const metadata = venueLabel && status ? venueLabel + " (" + status + ")" : venueLabel || status;
         const venue = metadata ? '<p class="pub-venue">' + metadata + "</p>" : "";
         const authors = Array.isArray(item.authors) ? item.authors.map(formatAuthor).join(", ") : "";
         const coverImage = item.cover
